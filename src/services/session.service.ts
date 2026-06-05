@@ -13,13 +13,8 @@ export class SessionService {
 
   async close(login: string) {
     await UserSession.update(
-      {
-        logoutAt: new Date(),
-        isActive: false,
-      },
-      {
-        where: { login, isActive: true },
-      },
+      { logoutAt: new Date(), isActive: false },
+      { where: { login, isActive: true } },
     );
   }
 }

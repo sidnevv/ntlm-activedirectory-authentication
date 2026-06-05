@@ -46,9 +46,9 @@ export class AuthService {
     return {
       samaccountname,
       displayName: user.displayName,
-      email: user.mail,
-      department: user.department,
-      title: user.title,
+      email: user.mail ?? '',
+      department: user.department ?? '',
+      title: user.title ?? '',
       groups: groupNames,
       roles: mapGroupsToRoles(groupNames),
     };

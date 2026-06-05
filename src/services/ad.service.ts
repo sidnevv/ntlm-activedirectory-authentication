@@ -1,32 +1,35 @@
 import { ad } from '@/config/ad.config';
+import { IADUser } from '@/interfaces/IADUser';
+import { IADGroup } from '@/interfaces/IADGroup';
 
 export class ActiveDirectoryService {
-  async findUser(username: string) {
-    return new Promise<any>((resolve, reject) => {
-      ad.findUser(username, (err, user) => {
+  async findUser(username: string): Promise<IADUser | null> {
+    return new Promise((resolve, reject) => {
+      ad.findUser(username, (err: any, user: any) => {
         if (err) return reject(err);
 
-        resolve(user);
+        if (!user) return resolve(null);
+
+        const mapped: IADUser = {
+          sAMAccountName: user.sAMAccountName,
+          displayName: user.displayName,
+          mail: user.mail,
+          department: user.department,
+          title: user.title,
+          userAccountControl: user.userAccountControl,
+        };
+
+        resolve(mapped);
       });
     });
   }
 
-  async getGroups(username: string) {
-    return new Promise<any[]>((resolve, reject) => {
-      ad.getGroupMembershipForUser(username, (err, groups) => {
+  async getGroups(username: string): Promise<IADGroup[]> {
+    return new Promise((resolve, reject) => {
+      ad.getGroupMembershipForUser(username, (err: any, groups: any[]) => {
         if (err) return reject(err);
 
         resolve(groups || []);
-      });
-    });
-  }
-
-  async isMemberOf(username: string, group: string) {
-    return new Promise<boolean>((resolve, reject) => {
-      ad.isUserMemberOf(username, group, (err, result) => {
-        if (err) return reject(err);
-
-        resolve(Boolean(result));
       });
     });
   }

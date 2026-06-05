@@ -5,7 +5,7 @@ import { sessionService } from '@/services/session.service';
 
 export async function authMiddleware(req: Request, res: Response, next: NextFunction) {
   try {
-    const samaccountname = req.ntlm?.UserName;
+    const samaccountname: string | undefined = req.ntlm?.UserName;
 
     if (!samaccountname) {
       return res.status(401).json({
