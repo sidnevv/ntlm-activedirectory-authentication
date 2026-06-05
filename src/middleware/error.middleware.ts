@@ -1,9 +1,33 @@
-import { Request, Response, NextFunction } from 'express';
-import { errorLogger } from '@/utils/error.logger';
+import { Request, Response } from 'express';
 
-export function errorMiddleware(error: Error, _req: Request, res: Response, _next: NextFunction) {
-  errorLogger.error(error);
-  res.status(500).json({
-    message: 'Internal Server Error',
+import { errorLogger } from '@/utils/error.logger';
+import { AppError } from '@/utils/error';
+
+export function errorMiddleware(err: Error, req: Request, res: Response) {
+  if (err instanceof AppError) {
+    errorLogger.warn(err.code, {
+      message: err.message,
+      url: req.originalUrl,
+      samaccountname: req.session.user?.samaccountname,
+    });
+
+    return res.status(err.statusCode).json({
+      success: false,
+      code: err.code,
+      message: err.message,
+      details: err.details,
+    });
+  }
+
+  errorLogger.error('UNHANDLED_ERROR', {
+    message: err.message,
+    stack: err.stack,
+    url: req.originalUrl,
+  });
+
+  return res.status(500).json({
+    success: false,
+    code: 'INTERNAL_SERVER_ERROR',
+    message: 'Internal server error',
   });
 }

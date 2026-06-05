@@ -4,6 +4,7 @@ import { ActiveDirectoryService } from './ad.service';
 
 import { mapGroupsToRoles } from '@/utils/mapper';
 import { authLogger } from '@/utils/auth.logger';
+import { AppError } from '@/utils/error';
 
 export class AuthService {
   constructor(private readonly adService = new ActiveDirectoryService()) {}
@@ -16,7 +17,7 @@ export class AuthService {
         login: samaccountname,
       });
 
-      throw new Error('USER_NOT_FOUND');
+      throw new AppError('USER_NOT_FOUND', 404, 'User not found');
     }
 
     const uac = Number(user.userAccountControl);
@@ -26,7 +27,7 @@ export class AuthService {
         login: samaccountname,
       });
 
-      throw new Error('USER_BLOCKED');
+      throw new AppError('USER_BLOCKED', 403, 'User is blocked');
     }
 
     const groups = await this.adService.getGroups(samaccountname);
@@ -40,7 +41,7 @@ export class AuthService {
         login: samaccountname,
       });
 
-      throw new Error('ACCESS_DENIED');
+      throw new AppError('ACCESS_DENIED', 403, 'Access denied');
     }
 
     return {
