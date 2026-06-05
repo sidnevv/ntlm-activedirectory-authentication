@@ -3,7 +3,7 @@ import { Request, Response, NextFunction } from 'express';
 import { env } from '@/config/env';
 
 import { authService } from '@/services/auth.service';
-import { authLogger } from '@/utils/auth-logger';
+import { authLogger } from '@/utils/auth.logger';
 
 export async function sessionMiddleware(req: Request, res: Response, next: NextFunction) {
   if (!req.session.user) {

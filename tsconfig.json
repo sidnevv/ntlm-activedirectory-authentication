@@ -3,61 +3,35 @@
     "target": "ES2022",
     "module": "CommonJS",
     "moduleResolution": "Node",
-
+    "ignoreDeprecations": "6.0",
     "rootDir": "./src",
-
     "outDir": "./dist",
-
     "baseUrl": "./src",
-
     "paths": {
       "@/*": ["*"]
     },
-
     "strict": true,
-
     "noImplicitAny": true,
-
     "strictNullChecks": true,
-
     "strictFunctionTypes": true,
-
     "strictBindCallApply": true,
-
     "strictPropertyInitialization": true,
-
     "noImplicitThis": true,
-
     "alwaysStrict": true,
-
     "noUnusedLocals": true,
-
     "noUnusedParameters": true,
-
     "noFallthroughCasesInSwitch": true,
-
     "noUncheckedIndexedAccess": true,
-
     "exactOptionalPropertyTypes": true,
-
     "esModuleInterop": true,
-
     "allowSyntheticDefaultImports": true,
-
     "forceConsistentCasingInFileNames": true,
-
     "skipLibCheck": true,
-
     "resolveJsonModule": true,
-
     "declaration": true,
-
     "sourceMap": true,
-
     "types": ["node"]
   },
-
   "include": ["src/**/*"],
-
   "exclude": ["node_modules", "dist"]
 }

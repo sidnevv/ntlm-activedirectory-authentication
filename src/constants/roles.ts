@@ -3,3 +3,5 @@ export const ROLES = {
   ENGINEER: 'ENGINEER',
   GUEST: 'GUEST',
 } as const;
+
+export type Role = (typeof ROLES)[keyof typeof ROLES];

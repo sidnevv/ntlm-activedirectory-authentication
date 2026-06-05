@@ -1,18 +1,18 @@
 import { GROUPS } from '@/constants/groups';
-import { ROLES } from '@/constants/roles';
+import { ROLES, type Role } from '@/constants/roles';
 
-export function mapGroupsToRoles(groups: string[]) {
-  const roles = new Set<string>();
+export function mapGroupsToRoles(groups: string[]): Role[] {
+  const roles: Role[] = [ROLES.GUEST];
 
-  if (groups.includes(GROUPS.ADMIN)) {
-    roles.add(ROLES.ADMIN);
+  for (const role of Object.keys(GROUPS) as Array<keyof typeof GROUPS>) {
+    if (role === 'GUEST') {
+      continue;
+    }
+
+    if (GROUPS[role].some((group) => groups.includes(group))) {
+      roles.push(ROLES[role]);
+    }
   }
 
-  if (groups.includes(GROUPS.ENGINEER)) {
-    roles.add(ROLES.ENGINEER);
-  }
-
-  roles.add(ROLES.GUEST);
-
-  return [...roles];
+  return [...new Set(roles)];
 }

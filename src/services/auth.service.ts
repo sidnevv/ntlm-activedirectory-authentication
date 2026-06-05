@@ -1,12 +1,12 @@
-import { GROUPS } from '@/constants/groups';
+import { ACCESS_GROUPS } from '@/constants/groups';
 
 import { ActiveDirectoryService } from './ad.service';
 
 import { mapGroupsToRoles } from '@/utils/mapper';
-import { authLogger } from '@/utils/auth-logger';
+import { authLogger } from '@/utils/auth.logger';
 
 export class AuthService {
-  constructor(private adService = new ActiveDirectoryService()) {}
+  constructor(private readonly adService = new ActiveDirectoryService()) {}
 
   async authenticate(samaccountname: string) {
     const user = await this.adService.findUser(samaccountname);
@@ -15,6 +15,7 @@ export class AuthService {
       authLogger.warn('User not found', {
         login: samaccountname,
       });
+
       throw new Error('USER_NOT_FOUND');
     }
 
@@ -24,22 +25,21 @@ export class AuthService {
       authLogger.warn('Blocked account login attempt', {
         login: samaccountname,
       });
+
       throw new Error('USER_BLOCKED');
     }
 
     const groups = await this.adService.getGroups(samaccountname);
 
-    const groupNames = groups.map((g) => g.cn);
+    const groupNames = groups.map((group) => group.cn).filter(Boolean) as string[];
 
-    const hasAccess = await Promise.any([
-      this.adService.isMemberOf(samaccountname, GROUPS.ENGINEER),
-      this.adService.isMemberOf(samaccountname, GROUPS.ADMIN),
-    ]).catch(() => false);
+    const hasAccess = ACCESS_GROUPS.some((group) => groupNames.includes(group));
 
     if (!hasAccess) {
       authLogger.warn('Access denied', {
         login: samaccountname,
       });
+
       throw new Error('ACCESS_DENIED');
     }
 

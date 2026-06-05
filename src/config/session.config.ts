@@ -1,9 +1,9 @@
 import session from 'express-session';
-
 import { SequelizeSessionStore } from '@/stores/sequelize-session.store';
+import { env } from './env';
 
 export const sessionConfig = session({
-  secret: process.env.SESSION_SECRET!,
+  secret: env.SESSION_SECRET!,
   resave: false,
   saveUninitialized: false,
   rolling: true,

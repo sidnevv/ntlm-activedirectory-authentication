@@ -8,7 +8,7 @@ async function bootstrap() {
   await sequelize.sync();
 
   app.listen(process.env.PORT, () => {
-    console.log('Server started');
+    console.log(`🚀: Server started on ${process.env.PORT}`);
   });
 }
 
